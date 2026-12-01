@@ -7,11 +7,14 @@
 
 ![demo](https://raw.githubusercontent.com/zhangnew/WechatMultiWebview/master/images/demo.jpg)
 
-实现很简单：hook `startActivity`，向 `intent` 添加 `FLAG_ACTIVITY_NEW_DOCUMENT` 和 `FLAG_ACTIVITY_MULTIPLE_TASK` 两个 Flag 即可，其中前者使得 `activity` 在新任务中开启，后者使得开启多个 `activity` 时每个 `activity` 都在新的任务中开启，这样可以同时打开多个网页，分别在多个窗口中显示。
+实现很简单：hook `Instrumentation.execStartActivity`，向打开网页的 `intent` 添加 `FLAG_ACTIVITY_NEW_DOCUMENT` 和 `FLAG_ACTIVITY_MULTIPLE_TASK` 两个 Flag 即可，其中前者使得 `activity` 在新任务中开启，后者使得开启多个 `activity` 时每个 `activity` 都在新的任务中开启，这样可以同时打开多个网页，分别在多个窗口中显示；网页窗口内发起的跳转则留在当前窗口，不再新开任务。
 
 [感谢原作者](https://github.com/chouqibao/WechatMultiWebview)，原作者未适配 8.x 版本微信，这里做了更新，并提交到了[LSPosed Repo](https://modules.lsposed.org/module/com.zhangnew.wechatmultiwebview) ，由于换了签名，所以也换了包名。
 
 ## 更新日志
+
+### 2026.12.01 修复文章内页面跳转开窗的问题
+文章窗口内点开的页面（含评论区的图片）统一在当前窗口打开，关闭后回到原文章，不再创建新的窗口或跳回桌面。
 
 ### 2026.06.29 升级 Xposed 框架为 [libxposed](https://github.com/libxposed/api) 102 版本
 
