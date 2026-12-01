@@ -18,11 +18,11 @@ jobs:
       ORG_REPO: Xposed-Modules-Repo/com.zhangnew.wechatmultiwebview
       EXPECTED_CERT_SHA256: "DB:6A:8B:5C:80:9D:99:47:33:41:4E:F6:A2:5B:D9:0F:5C:33:AA:09:FE:D4:FC:B6:23:15:C0:93:1A:2E:35:70"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
