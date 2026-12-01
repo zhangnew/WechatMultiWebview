@@ -83,9 +83,23 @@ jobs:
         env:
           VERSION_NAME: ${{ steps.version.outputs.name }}
         run: |
-          git tag -l --format='%(contents)' "$GITHUB_REF_NAME" > release-notes.md
-          if [ ! -s release-notes.md ]; then
-            echo "Release ${VERSION_NAME}" > release-notes.md
+          set -euo pipefail
+          awk -v ver="$VERSION_NAME" '
+            {
+              if ($0 ~ /^### /) {
+                if (index($0, "（" ver "）") || index($0, "(" ver ")")) {
+                  capture = 1
+                  print
+                  next
+                }
+                capture = 0
+              }
+              if (capture) print
+            }
+          ' README.md > release-notes.md
+          if ! grep -q '[^[:space:]]' release-notes.md; then
+            echo "::error::README 的更新日志里没有 ${VERSION_NAME} 的条目，无法生成发布说明"
+            exit 1
           fi
 
       - name: Publish GitHub Release
